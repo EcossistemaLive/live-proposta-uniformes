@@ -1,0 +1,34 @@
+{
+  "cliente": {
+    "empresa": "Indústria Têxtil / Confecção de Uniformes e EPIs",
+    "representantes": ["Sr. Caio (Fundador)", "Lani", "Junque", "Silveira"],
+    "segmento": "Confecção B2B (Uniformes Corporativos, Retardante a Chama)"
+  },
+  "diagnostico": {
+    "dores_principais": [
+      "Operação centralizada na figura do fundador (Sr. Caio), gerando exaustão física e mental",
+      "ERP Linx e Audacis subutilizados; falta processo de bipagem (código de barras) na expedição",
+      "Falhas na expedição (peças faltando) gerando reclamações sérias de grandes clientes",
+      "Capacidade ociosa nas máquinas novas (automação) versus dificuldade em treinar mão de obra de montagem (6 meses de ramp-up)",
+      "Concorrência desleal (empresas fornecendo EPIs sem certificação com preços muito abaixo do custo matriz)",
+      "Alto investimento recente em maquinário e infraestrutura (climatização, telhado, refeitório) causando estrangulamento de caixa temporário frente à redução de compras de clientes antigos"
+    ],
+    "oportunidades": [
+      "Parque fabril de ponta com capacidade ociosa pronto para operar grandes contas (Jardins Machado, Usinas)",
+      "Diferencial competitivo na qualidade e compliance (produtos duráveis, tecido não falsificado)",
+      "Vontade do proprietário em modernizar e delegar a gestão para o filho/sócios (Junque/Lani)",
+      "Homologação recebida e preparo para buscar ISO 9001 e C.A (Certificado de Aprovação)"
+    ]
+  },
+  "mapca": {
+    "Mapeamento": "Mapeamento minucioso do fluxo do pedido até a expedição, focando no rastreio da peça e uso nativo do ERP LINX.",
+    "Arquitetura": "Desenho de 'Order-to-Fulfillment' seguro, incluindo equipamentos de biometria/bipagem no estoque para mitigar falha humana. Processos desenhados para a ISO.",
+    "Precificacao": {
+      "valor_total": 48000,
+      "condicoes": "Sinal de 20%, saldo parcelado em meses do projeto",
+      "duracao": "4 a 5 meses"
+    },
+    "Construcao": "Implementação do código de barras nos itens, configuração correta da árvore de produtos no Audacis/LINX, treinamento dos responsáveis da expedição e PCP.",
+    "Apresentacao": "Apresentação da solução em portal executivo moderno (Live V6) focado no alívio operacional do gestor fundador."
+  }
+}

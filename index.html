@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Executiva - Live Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --live-bg: #06192a;
+    --live-surface: rgba(255, 255, 255, 0.04);
+    --live-surface-hover: rgba(255, 255, 255, 0.08);
+    --live-border: rgba(255, 255, 255, 0.08);
+    --live-neon: #00e800;
+    --live-neon-dim: rgba(0, 232, 0, 0.15);
+    --live-text: #ffffff;
+    --live-muted: #94a3b8;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background-color: var(--live-bg);
+    color: var(--live-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  h1, h2, h3 { font-family: var(--font-display); color: #ffffff; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; margin-bottom: 24px; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 32px; font-weight: 500; }
+  h3 { font-size: 1.4rem; color: var(--live-text); font-weight: 500; margin-bottom: 16px; }
+  p { font-size: 1.125rem; color: var(--live-muted); margin-bottom: 20px; font-weight: 300; }
+  strong { color: var(--live-text); font-weight: 500; }
+  
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+  section { margin-bottom: 120px; position: relative; }
+  
+  .logo { width: 140px; margin-bottom: 60px; }
+  
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--live-neon-dim); color: var(--live-neon);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 700; font-family: var(--font-display);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 24px;
+    border: 1px solid rgba(0, 232, 0, 0.3);
+  }
+  
+  .glass-panel {
+    background: var(--live-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--live-border);
+    border-radius: 16px;
+    padding: 35px 30px;
+    transition: all 0.3s ease;
+  }
+  
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  @media(min-width: 900px) {
+    .grid-2 { grid-template-columns: 1.2fr 0.8fr; align-items: center; }
+    .grid-2.reverse { grid-template-columns: 0.8fr 1.2fr; }
+    .hero-content { padding-right: 40px; }
+  }
+  
+  .floating-card {
+    background: linear-gradient(145deg, rgba(10,20,35,0.8), rgba(5,10,18,0.9));
+    border: 1px solid rgba(0, 232, 0, 0.2);
+    border-left: 4px solid var(--live-neon);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    position: relative;
+    transform: translateY(0);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+  .stat-value { font-family: var(--font-display); font-size: 3rem; color: var(--live-neon); font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .stat-label { color: var(--live-muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; }
+  
+  .custom-list { list-style: none; }
+  .custom-list li {
+    position: relative; padding-left: 40px; margin-bottom: 24px;
+    color: var(--live-muted); font-size: 1.1rem;
+  }
+  .custom-list li svg {
+    position: absolute; left: 0; top: 4px; width: 24px; height: 24px;
+    color: var(--live-neon);
+  }
+  
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    background: transparent; color: var(--live-text);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+    padding: 16px 36px; border-radius: 12px;
+    text-decoration: none; cursor: pointer;
+    border: 1px solid var(--live-border);
+    transition: all 0.25s ease;
+    overflow: hidden; position: relative;
+  }
+  .btn-primary {
+    background: var(--live-neon);
+    color: #000;
+    border: none;
+    box-shadow: 0 0 20px rgba(0, 232, 0, 0.2);
+  }
+  .btn-primary:hover {
+    background: #00ff00;
+    box-shadow: 0 0 30px rgba(0, 232, 0, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  .timeline { position: relative; padding-left: 32px; border-left: 1px dashed var(--live-border); }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -38px; top: 0;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--live-bg); border: 2px solid var(--live-neon);
+    box-shadow: 0 0 10px var(--live-neon);
+  }
+  .timeline-title { font-size: 1.25rem; color: #fff; margin-bottom: 8px; }
+  
+  .pricing-box {
+    text-align: center; padding: 60px 40px;
+    background: radial-gradient(circle at top, rgba(0, 232, 0, 0.08) 0%, transparent 70%), var(--live-surface);
+    border: 1px solid var(--live-border); border-top: 1px solid rgba(0, 232, 0, 0.3);
+    border-radius: 32px;
+  }
+  .price { font-family: var(--font-display); font-size: 4rem; color: #fff; font-weight: 700; margin: 24px 0 8px; line-height: 1; }
+  .price span { font-size: 1.5rem; color: var(--live-neon); position: relative; top: -1.5rem; }
+  
+  footer {
+    text-align: center; padding: 60px 24px; border-top: 1px solid var(--live-border);
+    margin-top: 80px;
+  }
+  
+  .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .delay-1 { animation-delay: 0.2s; }
+  .delay-2 { animation-delay: 0.4s; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- HERO -->
+  <section class="fade-up">
+    <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" class="logo" alt="Live Consultoria">
+    <div class="grid-2">
+      <div class="hero-content">
+        <div class="badge">PROPOSTA EXECUTIVA B2B</div>
+        <h1>De Operação Centralizada a Produtividade Extrema</h1>
+        <p>Desenvolvemos uma arquitetura gerencial sob medida para libertar a diretoria da operação manual, plugando a agilidade do software direto na expedição do chão de fábrica.</p>
+        <div style="margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;">
+          <!-- Botão removido conforme solicitação -->
+        </div>
+      </div>
+      
+      <div class="floating-card delay-1 fade-up">
+        <div class="stat-value">Zero</div>
+        <p class="stat-label" style="color: #fff;">Falhas de embalagem na expedição</p>
+        <hr style="border-color: var(--live-border); margin: 24px 0;">
+        <div class="stat-value" style="font-size: 2rem;">100%</div>
+        <p class="stat-label">Integração da fábrica com o ERP em até 3 meses</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNÓSTICO -->
+  <section class="glass-panel fade-up delay-2">
+    <div class="badge" style="background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.1);">O Diagnóstico</div>
+    <h2>Crescimento Estrangulado Pelo Operacional</h2>
+    <div class="grid-2 reverse" style="gap: 60px;">
+      <div>
+        <h3 style="color: #ff4d4d;">Cenário de Risco</h3>
+        <p>Identificamos um parque tecnológico formidável recém-expandido, com grandes contas ativas. Contudo, essa estrutura é refém de <strong>controles pouco sistêmicos</strong> que abrem espaço para falhas comerciais e de logística.</p>
+        <ul class="custom-list" style="margin-top: 32px;">
+          <li>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <strong>Expedição Cega:</strong> ERP sem leitura de código de barras. Remessas são enviadas com contagem humana frágil, gerando avarias com clientes cruciais.
+          </li>
+          <li>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+            <strong>"Herói Centralizador":</strong> A dependência do fundador na tomada de decisões e aprovações sufoca a operação e a curva de escala do Faturamento.
+          </li>
+        </ul>
+      </div>
+      <div style="background: rgba(0,0,0,0.2); padding: 32px; border-radius: 16px; border: 1px solid var(--live-border);">
+        <h3 style="color: var(--live-neon);">A Solução</h3>
+        <p>Construir a <strong>Governança de Base</strong>. Uma esteira sistêmica onde o ERP (LINX) trabalhe para a empresa. Processos auditáveis rastreados por biometria e código de barras, pavimentando o caminho para futuras certificações normativas (ISO / CA).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANO -->
+  <section class="fade-up">
+    <h2>Plano de Ação: O Ciclo de 4 Meses</h2>
+    <div class="grid-2" style="align-items: start;">
+      <div>
+        <p style="font-size: 1.25rem;">Nosso plano de ação garante uma evolução passo a passo, resolvendo as demandas mais urgentes para aliviar a carga de trabalho do gestor já nas primeiras semanas de projeto.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">Mês 1 / Mapeamento Corretivo</div>
+          <p>Instalação do controle e rotina básica de bipagem, travamento de erros logísticos cruciais para o cliente. Redução do tempo nas esteiras.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">Mês 2 e 3 / Integração de ERP e Cultura</div>
+          <p>Abertura das travas técnicas do uso do sistema ERP Audacis/LINX, garantindo a rastreabilidade total de estoque.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">Mês 4 / Descentralização e Autonomia</div>
+          <p>O dono assume plenamente como Diretor Executivo. Processos formatados para auditoria da qualidade de maneira intuitiva para os times de chão de fábrica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section id="investimento" class="fade-up">
+    <div class="pricing-box">
+      <div class="badge" style="margin-bottom: 0;">ESCOPO UNIFICADO</div>
+      <div class="price"><span>R$</span>48.000</div>
+      <p style="font-size: 1.2rem; color: #fff; max-width: 600px; margin: 0 auto 32px;">Projeto intensivo de implementação de rotinas no ERP, rastreabilidade de confecção e alívio do painel diretivo.</p>
+      
+      <div style="display: flex; gap: 24px; justify-content: center; margin-bottom: 40px; color: var(--live-muted);">
+        <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" style="display:inline; vertical-align: text-bottom; color: var(--live-neon)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 4 a 5 Meses</span>
+        <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" style="display:inline; vertical-align: text-bottom; color: var(--live-neon)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 20% Entrada, saldo flexível</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" class="logo" style="width: 100px; margin-bottom: 24px; opacity: 0.5;">
+    <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Live Consultoria Empresarial</strong></p>
+    <p style="font-size: 0.85rem; color: var(--live-muted);">Consultoria Live - Negócios de Alta Performance</p>
+  </footer>
+
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
